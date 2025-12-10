@@ -84,9 +84,8 @@ public class PropertyDescriptor implements Serializable {
         public Builder allowableValues(final Set<String> values) {
             if (null != values) {
                 this.allowableValues = new ArrayList<>();
-
                 for (final String value : values) {
-                    this.allowableValues.add(new AllowableValue(value, value));
+                    addAllowableValue(value, value);
                 }
             }
             return this;
@@ -96,7 +95,7 @@ public class PropertyDescriptor implements Serializable {
             if (null != values) {
                 this.allowableValues = new ArrayList<>();
                 for (final E value : values) {
-                    allowableValues.add(new AllowableValue(value.name(), value.name()));
+                    addAllowableValue(value.name(), value.name());
                 }
             }
             return this;
@@ -107,10 +106,14 @@ public class PropertyDescriptor implements Serializable {
             if (null != values) {
                 this.allowableValues = new ArrayList<>();
                 for (final String value : values) {
-                    allowableValues.add(new AllowableValue(value, value));
+                    addAllowableValue(value, value);
                 }
             }
             return this;
+        }
+
+        private void addAllowableValue(final String value, final String displayName) {
+            this.allowableValues.add(new AllowableValue(value, displayName));
         }
 
         public Builder allowableValues(final AllowableValue... values) {

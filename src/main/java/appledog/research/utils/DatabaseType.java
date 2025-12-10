@@ -4,7 +4,7 @@ public enum DatabaseType {
     ORACLE("oracle", "Oracle Database.", "oracle.jdbc.driver.OracleDriver"),
     MYSQL("mysql", "MySQL Database.", "com.mysql.jdbc.Driver"),
     POSTGRES("postgresql", "Postgres Database.", "org.postgresql.Driver"),
-    SQLSERVER("sqlserver", "SQL Server Database.", "com.microsoft.sqlserver");
+    SQLSERVER("sqlserver", "SQL Server Database.", "com.microsoft.sqlserver.jdbc.SQLServerDriver");
 
     private final String displayName;
 

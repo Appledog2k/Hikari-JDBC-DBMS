@@ -1,18 +1,21 @@
 package appledog.research.utils;
 
 public enum DatabaseType {
-    ORACLE("oracle", "Oracle Database."),
-    MYSQL("mysql", "MySQL Database."),
-    POSTGRES("postgresql", "Postgres Database."),
-    SQLSERVER("sqlserver", "SQL Server Database.");
+    ORACLE("oracle", "Oracle Database.", "oracle.jdbc.driver.OracleDriver"),
+    MYSQL("mysql", "MySQL Database.", "com.mysql.jdbc.Driver"),
+    POSTGRES("postgresql", "Postgres Database.", "org.postgresql.Driver"),
+    SQLSERVER("sqlserver", "SQL Server Database.", "com.microsoft.sqlserver.jdbc.SQLServerDriver");
 
     private final String displayName;
 
     private final String description;
 
-    DatabaseType(final String displayName, final String description) {
+    private final String driverClassName;
+
+    DatabaseType(final String displayName, final String description, final String driverClassName) {
         this.displayName = displayName;
         this.description = description;
+        this.driverClassName = driverClassName;
     }
 
     public String getDisplayName() {
@@ -21,6 +24,10 @@ public enum DatabaseType {
 
     public String getDescription() {
         return description;
+    }
+
+    public String getDriverClassName() {
+        return driverClassName;
     }
 
     public static DatabaseType fromDisplayName(final String displayName) {

@@ -1,5 +1,6 @@
 package appledog.research.standard;
 
+import appledog.research.utils.DatabaseType;
 import appledog.research.utils.DatabaseUtils;
 
 import javax.crypto.NoSuchPaddingException;
@@ -24,22 +25,13 @@ public class StandardParserConfig implements Serializable {
         String prepStmtCacheSize = properties.getProperty("dataSource.prepStmtCacheSize");
         String prepStmtCacheSqlLimit = properties.getProperty("dataSource.prepStmtCacheSqlLimit");
         String[] splitConnectionString = connectionString.split(":");
-        mapProps.put(DatabaseUtils.DATABASE_TYPE,splitConnectionString[1]);
-        switch (splitConnectionString[1]) {
-            case "mysql":
-                mapProps.put(DatabaseUtils.DRIVER, "com.mysql.jdbc.Driver");
-                break;
-            case "postgresql":
-                mapProps.put(DatabaseUtils.DRIVER, "org.postgresql.Driver");
-                break;
-            case "sqlserver":
-                mapProps.put(DatabaseUtils.DRIVER, "com.microsoft.sqlserver");
-                break;
-            default:
-                mapProps.put(DatabaseUtils.DRIVER, "oracle.jdbc.driver.OracleDriver");
-                break;
-
-        }
+        
+        String dbTypeString = splitConnectionString[1];
+        mapProps.put(DatabaseUtils.DATABASE_TYPE, dbTypeString);
+        
+        DatabaseType databaseType = DatabaseType.fromDisplayName(dbTypeString);
+        mapProps.put(DatabaseUtils.DRIVER, databaseType.getDriverClassName());
+        
         mapProps.put(DatabaseUtils.CONNECTION_STRING, connectionString);
         mapProps.put(DatabaseUtils.USER, user);
         mapProps.put(DatabaseUtils.PASSWORD, password);

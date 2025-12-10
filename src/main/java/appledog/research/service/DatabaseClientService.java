@@ -77,17 +77,29 @@ public class DatabaseClientService implements DatabaseClient {
 
     @Override
     public void createTable(String sql) throws SQLException {
-        withConnection(connection -> connection.createStatement().execute(sql));
+        executeStatement(sql);
     }
 
     @Override
     public void insertRecord(String sql) throws SQLException {
-        withConnection(connection -> connection.createStatement().execute(sql));
+        executeStatement(sql);
     }
 
     @Override
     public void updateRecord(String sql) throws SQLException {
-        withConnection(connection -> connection.createStatement().executeUpdate(sql));
+        withConnection(connection -> {
+            try (Statement statement = connection.createStatement()) {
+                return statement.executeUpdate(sql);
+            }
+        });
+    }
+
+    private void executeStatement(String sql) throws SQLException {
+        withConnection(connection -> {
+            try (Statement statement = connection.createStatement()) {
+                return statement.execute(sql);
+            }
+        });
     }
 
     private <T> T withConnection(final DatabaseAction<T> action) throws SQLException {
